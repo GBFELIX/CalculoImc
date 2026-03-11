@@ -1,0 +1,178 @@
+﻿@model IMC.Models.Medidas
+
+@{
+    ViewData["Title"] = "Nova Avaliação Física";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary"><i class="bi bi-plus-circle"></i> Nova Avaliação</h2>
+        <a asp-action="Index" class="btn btn-outline-secondary">Voltar para a Lista</a>
+    </div>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="col-md-12">
+            <div class="form-group mb-3 text-primary">
+                <label asp-for="Nome" class="control-label fw-bold"></label>
+                <input asp-for="Nome" class="form-control form-control-lg" placeholder="Digite o nome" />
+                <span asp-validation-for="Nome" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4 border-primary">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Dados Principais (IMC e Risco)</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group mb-3">
+                            <label asp-for="Sexo" class="control-label fw-bold"></label>
+                            <select asp-for="Sexo" class="form-control">
+                                <option value="">Selecione...</option>
+                                <option value="M">Masculino</option>
+                                <option value="F">Feminino</option>
+                            </select>
+                            <span asp-validation-for="Sexo" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group mb-3">
+                            <label asp-for="Peso" class="control-label fw-bold"></label>
+                            <input asp-for="Peso" type="text" class="form-control decimal-input" placeholder="00,00" />
+                            <span asp-validation-for="Peso" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group mb-3">
+                            <label asp-for="Altura" class="control-label fw-bold"></label>
+                            <input asp-for="Altura" type="text" class="form-control decimal-input" placeholder="0,00" />
+                            <span asp-validation-for="Altura" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group mb-3">
+                            <label asp-for="Quadril" class="control-label fw-bold"></label>
+                            <input asp-for="Quadril" type="text" class="form-control decimal-input" placeholder="00,0" />
+                            <span asp-validation-for="Quadril" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4 border-dark">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Medidas do Tronco</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label asp-for="Torax" class="control-label fw-bold"></label>
+                            <input asp-for="Torax" type="text" class="form-control decimal-input" />
+                            <span asp-validation-for="Torax" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label asp-for="Cintura" class="control-label fw-bold"></label>
+                            <input asp-for="Cintura" type="text" class="form-control decimal-input" />
+                            <span asp-validation-for="Cintura" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label asp-for="Abdomen" class="control-label fw-bold"></label>
+                            <input asp-for="Abdomen" type="text" class="form-control decimal-input" />
+                            <span asp-validation-for="Abdomen" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4 border-info">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Membros Superiores e Inferiores</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 border-end">
+                        <h6 class="text-muted border-bottom pb-2">Braços</h6>
+                        <div class="row">
+                            <div class="col-6">
+                                <label asp-for="BracoDireito" class="small"></label>
+                                <input asp-for="BracoDireito" type="text" class="form-control decimal-input" />
+                            </div>
+                            <div class="col-6">
+                                <label asp-for="BracoEsquerdo" class="small"></label>
+                                <input asp-for="BracoEsquerdo" type="text" class="form-control decimal-input" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted border-bottom pb-2">Coxas</h6>
+                        <div class="row">
+                            <div class="col-6">
+                                <label asp-for="CoxaDireita" class="small"></label>
+                                <input asp-for="CoxaDireita" type="text" class="form-control decimal-input" />
+                            </div>
+                            <div class="col-6">
+                                <label asp-for="CoxaEsquerda" class="small"></label>
+                                <input asp-for="CoxaEsquerda" type="text" class="form-control decimal-input" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h6 class="text-muted border-bottom pb-2">Panturrilhas</h6>
+                        <div class="row">
+                            <div class="col-6">
+                                <label asp-for="PanturrilhaDireita" class="small"></label>
+                                <input asp-for="PanturrilhaDireita" type="text" class="form-control decimal-input" />
+                            </div>
+                            <div class="col-6">
+                                <label asp-for="PanturrilhaEsquerda" class="small"></label>
+                                <input asp-for="PanturrilhaEsquerda" type="text" class="form-control decimal-input" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group mb-5">
+            <button type="submit" class="btn btn-primary btn-lg w-100 shadow">
+                <i class="bi bi-save"></i> Salvar e Calcular Resultados
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script>
+        $(document).ready(function () {
+            // Garante que o usuário só digite números e vírgula/ponto
+            // Transforma o ponto em vírgula automaticamente
+            $(".decimal-input").on("input", function (e) {
+                this.value = this.value.replace(/[^0-9,.]/g, '');
+                this.value = this.value.replace(/\./g, ',');
+            });
+
+            // Ajuste vital para o jQuery Validate aceitar vírgula pt-BR
+            // Sem isso, o formulário não envia (ModelState inválido no client-side)
+            $.validator.methods.number = function (value, element) {
+                return this.optional(element) || /^-?(?:\d+|\d{1,3}(?:[\s\.]\d{3})+)(?:[\,]\d+)?$/.test(value);
+            };
+        });
+    </script>
+}

@@ -1,0 +1,131 @@
+﻿@model IMC.Models.Medidas
+
+@{
+    ViewData["Title"] = "Relatório Detalhado";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary"><i class="bi bi-file-earmark-person"></i> Detalhes da Avaliação</h2>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Editar</a>
+            <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4 border-primary">
+                <div class="card-header bg-primary text-white text-center">
+                    <h5 class="mb-0">Resultado Geral</h5>
+                </div>
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <small class="text-muted d-block">IMC Atual</small>
+                        <h2 class="display-4 fw-bold">@Model.IMC.ToString("N2")</h2>
+                        <span class="badge bg-info p-2">@Model.ClassificacaoIMC</span>
+                    </div>
+                    <hr />
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Relação Cintura-Quadril</small>
+                        <h4 class="fw-bold">@Model.RCQ.ToString("N2")</h4>
+                        <span class="badge @(Model.RiscoCardiovascular.Contains("Alto") ? "bg-danger" : "bg-success") p-2">
+                            @Model.RiscoCardiovascular
+                        </span>
+                    </div>
+                </div>
+                <div class="card-footer bg-light">
+                    <small><strong>Data:</strong> @Model.DataRegistro.ToString("dd/MM/yyyy")</small><br />
+                    <small><strong>Gênero:</strong> @(Model.Sexo == "M" ? "Masculino" : "Feminino")</small>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-info">
+                <div class="card-body">
+                    <h6 class="card-title text-info"><i class="bi bi-info-circle"></i> Análise Técnica</h6>
+                    <p class="card-text">@Model.AnaliseSimetria</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-dark text-white">
+                    <i class="bi bi-body-text"></i> Medidas do Tronco
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-3">
+                            <label class="d-block text-muted small">Peso</label>
+                            <strong>@Model.Peso kg</strong>
+                        </div>
+                        <div class="col-3">
+                            <label class="d-block text-muted small">Altura</label>
+                            <strong>@Model.Altura m</strong>
+                        </div>
+                        <div class="col-3">
+                            <label class="d-block text-muted small">Tórax</label>
+                            <strong>@Model.Torax cm</strong>
+                        </div>
+                        <div class="col-3">
+                            <label class="d-block text-muted small">Cintura</label>
+                            <strong>@Model.Cintura cm</strong>
+                        </div>
+                    </div>
+                    <div class="row text-center mt-3">
+                        <div class="col-3">
+                            <label class="d-block text-muted small">Abdômen</label>
+                            <strong>@Model.Abdomen cm</strong>
+                        </div>
+                        <div class="col-3">
+                            <label class="d-block text-muted small">Quadril</label>
+                            <strong>@Model.Quadril cm</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <i class="bi bi-person-arms-up"></i> Membros Superiores e Inferiores
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm table-hover text-center">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Membro</th>
+                                <th>Direito (cm)</th>
+                                <th>Esquerdo (cm)</th>
+                                <th>Diferença</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Braço</td>
+                                <td>@Model.BracoDireito</td>
+                                <td>@Model.BracoEsquerdo</td>
+                                <td class="text-danger">@Math.Abs((Model.BracoDireito ?? 0) - (Model.BracoEsquerdo ?? 0)).ToString("N1")</td>
+                            </tr>
+                            <tr>
+                                <td>Coxa</td>
+                                <td>@Model.CoxaDireita</td>
+                                <td>@Model.CoxaEsquerda</td>
+                                <td class="text-danger">@Math.Abs((Model.CoxaDireita ?? 0) - (Model.CoxaEsquerda ?? 0)).ToString("N1")</td>
+                            </tr>
+                            <tr>
+                                <td>Panturrilha</td>
+                                <td>@Model.PanturrilhaDireita</td>
+                                <td>@Model.PanturrilhaEsquerda</td>
+                                <td class="text-danger">@Math.Abs((Model.PanturrilhaDireita ?? 0) - (Model.PanturrilhaEsquerda ?? 0)).ToString("N1")</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+}
