@@ -19,6 +19,7 @@ builder.Services.AddDbContext<IMCContext>(options =>
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+AppDomain.CurrentDomain.SetData("DataDirectory", AppContext.BaseDirectory);
 
 var app = builder.Build();
 
@@ -42,8 +43,8 @@ app.UseAuthorization();
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
-    var context = services.GetRequiredService<IMCContext>(); // Troque pelo nome do seu Context
-    context.Database.Migrate(); // Isso cria o banco e as tabelas se elas não existirem
+    var context = services.GetRequiredService<IMCContext>();
+    context.Database.Migrate(); //cria o banco e as tabelas se elas não existirem
 }
 
 app.MapControllerRoute(

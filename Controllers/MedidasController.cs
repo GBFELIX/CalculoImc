@@ -56,7 +56,7 @@ namespace IMC.Controllers
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Peso,Altura,Sexo,Torax,Cintura,Quadril,Abdomen,CoxaDireita,CoxaEsquerda,PanturrilhaDireita,PanturrilhaEsquerda,BracoDireito,BracoEsquerdo")] Medidas medidas)
+        public async Task<IActionResult> Create([Bind("Nome,Peso,Altura,Sexo,Torax,Cintura,Quadril,Abdomen,CoxaDireita,CoxaEsquerda,PanturrilhaDireita,PanturrilhaEsquerda,BracoDireito,BracoEsquerdo")] Medidas medidas)
         {
             if (ModelState.IsValid)
             {
@@ -89,7 +89,7 @@ namespace IMC.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,DataRegistro,Peso,Altura,Torax,Cintura,Abdomen,Sexo,Quadril,CoxaDireita,CoxaEsquerda,PanturrilhaDireita,PanturrilhaEsquerda,BracoDireito")] Medidas medidas)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Nome,DataRegistro,Peso,Altura,Torax,Cintura,Abdomen,Sexo,Quadril,CoxaDireita,CoxaEsquerda,PanturrilhaDireita,PanturrilhaEsquerda,BracoDireito")] Medidas medidas)
         {
             if (id != medidas.Id)
             {
